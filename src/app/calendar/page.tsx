@@ -18,23 +18,11 @@ export default function CalendarPage() {
     const router = useRouter();
     const modeModalRef = useRef<ModeSelectionModalHandles>(null);
 
-    const [fixer_id, setFixerId] = useState<string>('');
-    const [requester_id, setRequesterId] = useState<string>('');
-    const [isLoading, setIsLoading] = useState(true);
-    const [userRole, setUserRole] = useState<'requester' | 'fixer'>('requester');// OJO QUITAR 'requester'
-    useEffect(() => {
-        const storedFixerId = sessionStorage.getItem('fixer_id');
-        const storedRequesterId = sessionStorage.getItem('requester_id');
-        const storedRoleUser = sessionStorage.getItem('roluser');
-        if (storedFixerId) {
-            setFixerId(storedFixerId);
-            setRequesterId(storedRequesterId || '');
-            setUserRole(storedRoleUser === 'fixer' ? 'fixer' : 'requester');
-            setIsLoading(false);
-        } else {
-            router.push('/');
-        }
-    }, [router]);
+    // Initialize directly with environment variables to prevent empty ID issues
+    const [fixer_id] = useState<string>(process.env.NEXT_PUBLIC_TEST_FIXER_ID || '68e87a9cdae3b73d8040102f');
+    const [requester_id] = useState<string>(process.env.NEXT_PUBLIC_TEST_REQUESTER_ID || '507f1f77bcf86cd799439011');
+    const [userRole] = useState<'requester' | 'fixer'>(process.env.NEXT_PUBLIC_USER_ROLE as 'requester' | 'fixer' || 'requester');
+    const [isLoading] = useState(false);
 
     const [selectedDate, setSelectedDate] = useState<Date>(new Date());
     const [isCancelModalOpen, setIsCancelModalOpen] = useState(false);

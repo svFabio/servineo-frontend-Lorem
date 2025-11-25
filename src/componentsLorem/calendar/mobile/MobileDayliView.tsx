@@ -10,7 +10,7 @@ import DatePicker from "@/componentsLorem/list/DatePicker/DatePicker";
 import { useUserRole } from "@/utils/contexts/UserRoleContext";
 import { useAppointmentsContext } from "@/utils/contexts/AppointmentsContext/AppoinmentsContext";
 
-const API_BASE = "https://servineo-backend-lorem.onrender.com";
+const API_BASE = process.env.NEXT_PUBLIC_BASE_URL;
 
 interface PropiedadesHorarioDia {
     fixerId: string;

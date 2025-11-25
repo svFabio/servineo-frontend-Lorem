@@ -17,8 +17,9 @@ interface ApiAvailability {
 
 export async function getAppointmentsDisable(fixerId: string): Promise<Days> {
     try {
+        const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3001';
         const res = await axios.get<ApiAvailability>(
-            'https://servineo-backend-lorem.onrender.com/api/crud_read/appointments/get_fixer_availability',
+            `${baseUrl}/api/crud_read/appointments/get_fixer_availability`,
             {
                 params: {
                     fixer_id: fixerId

@@ -7,7 +7,7 @@ import type { AppointmentFormHandle } from "@/componentsLorem/appointments/forms
 import AppointmentForm from "@/componentsLorem/appointments/forms/AppointmentForm";
 import AppointmentDetailsForm, { EditAppointmentFormHandle as DetailsFormHandle } from "@/componentsLorem/appointments/forms/AppointmentDetails";
 import { useAppointmentsContext } from "@/utils/contexts/AppointmentsContext/AppoinmentsContext";
-const API_BASE = "https://servineo-backend-lorem.onrender.com";
+const API_BASE = process.env.NEXT_PUBLIC_BASE_URL;
 
 interface HourCellProps {
     date: Date;

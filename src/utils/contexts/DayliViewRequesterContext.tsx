@@ -18,7 +18,7 @@ export function useDailyAppointments(): Ctx {
   return ctx;
 }
 
-const API_BASE = "https://servineo-backend-lorem.onrender.com";
+const API_BASE = process.env.NEXT_PUBLIC_BASE_URL;
 const pad2 = (n: number) => String(n).padStart(2, "0");
 const ymdLocal = (d: Date) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
 const sameLocalDay = (a: Date, b: Date) =>
@@ -58,6 +58,13 @@ export function AppointmentsStatusProvider({
     const ac = new AbortController();
 
     async function load() {
+      // GUARD: No hacer llamadas si los IDs están vacíos
+      if (!fixerId || fixerId === '' || !requesterId || requesterId === '') {
+        console.warn('IDs no válidos - esperando inicialización:', { fixerId, requesterId });
+        setLoading(false);
+        return;
+      }
+
       setLoading(true);
       try {
         const ymd = ymdLocal(selectedDate);

@@ -11,8 +11,9 @@ export async function getSchedulesCont(
     year: number
 ): Promise<Record<string, Record<string, number>>> {
     try {
+        const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3001';
         const response = await axios.get<AppointmentsResponse>(
-            'https://servineo-backend-lorem.onrender.com/api/crud_read/schedules/get_number_of_appointments',
+            `${baseUrl}/api/crud_read/schedules/get_number_of_appointments`,
             {
                 params: {
                     fixer_id,

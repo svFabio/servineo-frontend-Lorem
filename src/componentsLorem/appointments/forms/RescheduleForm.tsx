@@ -52,7 +52,7 @@ const presentialSchema = baseSchema.extend({
 });
 const appointmentSchema = z.discriminatedUnion("modality", [virtualSchema, presentialSchema]);
 
-const API_BASE = process.env.NEXT_PUBLIC_BACKEND || "https://servineo-backend-lorem.onrender.com";
+const API_BASE = process.env.NEXT_PUBLIC_BASE_URL;
 
 function ymd(iso: string) {
     const d = new Date(iso);

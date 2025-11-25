@@ -33,7 +33,7 @@ export async function getAppointmentsByHour(fixer_id: string, date: string, hour
     try {
 
         const response = await axios.get<ApiResponse>(
-            'https://servineo-backend-lorem.onrender.com/api/crud_read/appointments/get_appointment_by_fixer_hour',
+            `${process.env.NEXT_PUBLIC_BASE_URL}/api/crud_read/appointments/get_appointment_by_fixer_hour`,
             {
                 params: {
                     fixer_id,

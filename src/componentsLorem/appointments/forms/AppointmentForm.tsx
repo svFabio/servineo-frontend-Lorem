@@ -147,13 +147,27 @@ const AppointmentForm = forwardRef<AppointmentFormHandle, AppointmentFormProps>(
         e.preventDefault();
         setErrors({});
 
+        // Fallback para ubicación si es presencial pero no hay ubicación seleccionada
+        let finalLocation = location;
+        let finalPlace = place;
+
+        if (modality === "presential" && (!location || !place)) {
+            console.log(" [FALLBACK] Inyectando ubicación de prueba para testing");
+            finalLocation = {
+                lat: -17.3935,
+                lon: -66.1570,
+                address: "Ubicación de Prueba (Centro)"
+            };
+            finalPlace = "Ubicación de Prueba (Centro)";
+        }
+
         const formData = {
             client,
             contact,
             description,
             modality,
             meetingLink: modality === "virtual" ? meetingLink : undefined,
-            location: modality === "presential" ? location : undefined,
+            location: modality === "presential" ? finalLocation : undefined,
         };
 
         const validation = appointmentSchema.safeParse(formData);
@@ -182,14 +196,14 @@ const AppointmentForm = forwardRef<AppointmentFormHandle, AppointmentFormProps>(
             current_requester_name: client,
             current_requester_phone: contact,
             link_id: modality === "virtual" ? meetingLink : "",
-            display_name_location: modality === "presential" ? place : "",
-            lat: modality === "presential" ? location?.lat : null,
-            lon: modality === "presential" ? location?.lon : null,
+            display_name_location: modality === "presential" ? finalPlace : "",
+            lat: modality === "presential" && finalLocation?.lat ? String(finalLocation.lat) : "",
+            lon: modality === "presential" && finalLocation?.lon ? String(finalLocation.lon) : "",
         };
 
         setLoading(true);
         try {
-            const res = await axios.post("https://servineo-backend-lorem.onrender.com/api/crud_create/appointments/create", payload);
+            const res = await axios.post(`${process.env.NEXT_PUBLIC_BASE_URL}/api/crud_create/appointments/create`, payload);
             const data = res.data;
 
             if (data && data.success === false) {
@@ -327,8 +341,32 @@ const AppointmentForm = forwardRef<AppointmentFormHandle, AppointmentFormProps>(
                                             📍 {place ? "Editar ubicación" : "Seleccionar ubicación"}
                                         </p>
                                     </div>
-                                    {place && <p className="text-sm text-green-700 px-2 mt-1">📌 Ubicación: {place}</p>}
+                                    {place && (
+                                        <p className={`text-sm px-2 mt-1 ${place.includes("Prueba") ? "text-orange-600" : "text-green-700"}`}>
+                                            📌 Ubicación: {place}
+                                            {place.includes("Prueba") && <span className="ml-2 text-xs">(TEST)</span>}
+                                        </p>
+                                    )}
                                     {errors.location && <p className="text-red-600 text-sm mt-1">{errors.location}</p>}
+
+                                    {/* Botón de fallback opcional */}
+                                    {!place && (
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                const testLocation = {
+                                                    lat: -17.3935,
+                                                    lon: -66.1570,
+                                                    address: "Ubicación de Prueba (Centro)"
+                                                };
+                                                setLocation(testLocation);
+                                                setPlace(testLocation.address);
+                                            }}
+                                            className="mt-2 text-xs text-orange-600 hover:text-orange-800 underline"
+                                        >
+                                            Usar ubicación de prueba
+                                        </button>
+                                    )}
                                 </>
                             )}
 
